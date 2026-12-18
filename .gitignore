@@ -1,0 +1,18 @@
+# 本地运行时与构建产物（不提交到仓库）
+/node/
+/dist/
+/tmp/
+node_modules/
+
+# 运行时配置、记录与分析缓存
+**/zx_question.json
+**/zx_prompt.txt
+**/zx_records.jsonl
+**/zx_records/
+**/zx_reports/
+**/zx_grade_server.log
+**/.credentials.yaml
+
+# 系统文件
+Thumbs.db
+.DS_Store

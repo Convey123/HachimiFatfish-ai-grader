@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智学网 AI 阅卷助手 · 使用说明</title>
+<style>
+  :root { --ink:#1f2328; --muted:#57606a; --line:#d8dee4; --accent:#2f5d3a; --warn:#8a4b08; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f4ef; color: var(--ink); font: 15px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  .page { max-width: 820px; margin: 24px auto 50px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 30px 38px; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; padding-left: 9px; border-left: 4px solid var(--accent); }
+  p { margin: 6px 0; }
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code { background: #f0f2f4; padding: 1px 6px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+  .box { background: #f4f8f4; border: 1px solid #cfe0d2; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .warn { background: #fff7ed; border: 1px solid #f2d5b0; border-radius: 8px; padding: 10px 14px; margin: 10px 0; color: #5c3a0e; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; font-weight: 600; }
+  .q { font-weight: 600; margin-top: 10px; }
+  .a { margin: 2px 0 0; }
+  .footer { margin-top: 26px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; }
+  @media print { body { background: #fff; } .page { border: none; box-shadow: none; margin: 0; padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>智学网 AI 阅卷助手 · 使用说明</h1>
+  <div class="sub">WorkBuddy 积分版 v1.7.1 · Edge 浏览器 + Windows</div>
+
+  <div class="box"><b>让 AI 助手帮你装：</b>把压缩包交给 AI 后，让它先读解压目录里的 <code>AGENTS.md</code>。它会自动解压、检查 WorkBuddy、启动并校验本地服务，然后停下，把“在 Edge 里加载扩展”这一步交给你手动完成（固定话术也写在 <code>AGENTS.md</code> 和 <code>人工操作卡.txt</code> 里）。</div>
+
+  <h2>一、用之前要有</h2>
+  <ol>
+    <li>Windows 电脑 + Edge 浏览器。</li>
+    <li><b>WorkBuddy 桌面端已安装、已登录、正在运行</b>（判分走它，扣的是 WorkBuddy 积分，不用填 API key；可以最小化，不要退出）。</li>
+    <li>把压缩包解压到固定文件夹（例如 <code>D:\ai-yuejuan</code>），不要直接在压缩包里运行。</li>
+  </ol>
+
+  <h2>二、第一次使用（做一次）</h2>
+  <ol>
+    <li><b>启动服务</b>：双击 <code>start-server.bat</code>，会弹出一个黑窗口。让它一直开着（可最小化）。<br>
+      验证：浏览器打开 <code>http://127.0.0.1:17891/health</code>，看到 <code>{"ok":true,...}</code> 即正常。</li>
+    <li><b>装 Edge 扩展</b>：地址栏输入 <code>edge://extensions</code> → 打开「开发人员模式」→ 点「加载解压缩的扩展」→ 选包里的 <code>zhixue-extension</code> 文件夹 → 列表出现「智学网 AI 阅卷助手」即成功。</li>
+    <li><b>设置题目</b>：浏览器打开 <code>http://127.0.0.1:17891/config</code>。
+      <ul>
+        <li>填「题号」「满分」「题目原文」「标准答案与给分细则」；或先填题号，点「选择文件」（或把文件拖进虚线框）选教师版试卷/答案（PDF、Word、图片、txt），再点「识别并填入（当前题号）」，核对后点「保存」。</li>
+        <li>「通用规则 / 附加规则」已默认填入化学通用评分规则（每空给分、1 分空、多选、方程式、原因类、滴定、代数式判等），可按本次考试直接修改；改乱了点「恢复默认规则」。</li>
+        <li>题号必须和智学网当前批的题号一致（如 16）。保存后回阅卷页按 F5 刷新。</li>
+      </ul>
+    </li>
+    <li><b>打开阅卷页</b>：登录智学网进入主观题阅卷页，刷新一次，右下角会出现「AI 阅卷 · 第N题」面板。</li>
+  </ol>
+
+  <h2>三、开始阅卷</h2>
+  <ol>
+    <li>先点 <b>「测试」</b>，看面板给出的建议分对不对。测试只识别判分，不会填分、不会提交，任务满了也能用。</li>
+    <li>确认没问题后点 <b>「开始」</b>：自动读图 → 判分 → 填分 → 提交分数 → 等下一份，循环。</li>
+    <li>点 <b>「暂停」</b>：当前这份处理完就停。关掉黑窗口 = 停止服务。</li>
+    <li>面板可以<b>拖动标题栏</b>移动位置，点右上角 <b>「−」</b> 收起成小胶囊，点小胶囊展开。提交时分数会弹一下、进度条闪一下；模型标出需核对时分数变橙色提醒抽查（仍照常提交）。</li>
+    <li>停止方式在设置页选：<b>自动判定</b>（页面已阅量读满/提示任务完成或锁定时停）或 <b>手动限定份数</b>（交满填写的份数就停）。</li>
+    <li><b>看分析</b>：一轮批阅结束时自动生成各空分析；也可随时点面板上的 <b>「数据」</b> 打开数据页，看各空平均分、得分率、零分/满分人数，并可打开「分析报告」查看错因归纳和讲评建议。点 <b>「导出 Excel」</b> 下载（含总览、各空得分、错因分析、高频错答、逐份记录）。测试和未提交的不会计入统计。报告/数据页不会自动刷新，新交的份数点页面上的 <b>「刷新」</b> 更新。</li>
+    <li><b>问题卷</b>：点面板下方的 <b>「问题卷」</b> 按钮，会在当前页弹出悬浮窗，只列本轮模型自己拿不准、需要核对的 <b>份号、题号和具体原因</b>，类别有：<b>识别不清</b>（涂改、模糊、结构式/上下标/箭头/单位看不清）、<b>判分存疑</b>（看得懂但拿不准表述是否等价、该给几分）、<b>依据缺失</b>（题目/答案/细则缺失或冲突）。学生正常答错、漏答、缺少采分点但能明确判分的，不会进问题卷；模型高置信看错的情况也可能漏标，仍需抽查。份号按页面「初评已阅量/任务量」的总排序（已阅量 + 1），<b>不是</b>本轮开始后的第几份；读不到进度时显示「份号未知」。按钮上的红色数字是本轮问题卷份数。</li>
+  </ol>
+  <div class="box">
+    每天使用只需三步：<b>开 WorkBuddy → 双击 start-server.bat → 打开阅卷页刷新</b>，面板出现后先测试再开始。
+  </div>
+
+  <h2>四、换题与停止</h2>
+  <ul>
+    <li><b>换题</b>：智学网切到新题 → 点面板右上角的齿轮 → 改题号/满分/题目/答案细则 → 点「保存」→ 回阅卷页按 F5。</li>
+    <li><b>停止服务</b>：关掉黑窗口，或双击 <code>stop-server.bat</code>。</li>
+    <li>面板上的 <b>「忽略限制」</b> 默认关闭；打开后会跳过任务量检查，可能超阅，用完记得关掉。</li>
+    <li><b>题号防错</b>：开始前和每判一份前会读取阅卷页当前的题号输入框；如果与设置页保存的题号不一致，面板会暂停并提示，不会把别的题判错或填错分数。改完题号记得保存并刷新阅卷页。</li>
+    <li><b>备份与清理</b>：设置页下方的「记录备份与清理」会显示当前记录数、原图数量和大小；点「备份全部记录（zip）」可把记录、答题卡原图、分析报告和题目配置打成一个压缩包保存；点「清理 30 天前的答题卡原图」只删除旧图片，文字记录、分数和报告都会保留。</li>
+  </ul>
+
+  <h2>五、注意事项</h2>
+  <div class="warn">
+    <b>AI 判分只是辅助，务必在智学网「阅卷记录」里抽查分数，必要时手动改分。</b>手写字迹、涂改、有机结构式、复杂代数式都可能看错或判偏；错判责任在签字教师。
+  </div>
+  <ul>
+    <li>判分时保持 <b>WorkBuddy 已登录并在运行</b>、黑窗口开着、电脑不睡眠。</li>
+    <li>积分不足、网络异常或模型输出异常时，面板会显示「已暂停：…」并停止提交，处理后点「开始」继续。</li>
+    <li>答题卡图片链接约 3 分钟过期；面板报「图片链接过期」时，按 F5 刷新阅卷页后立刻点「开始」或「测试」。</li>
+    <li>面板报「本地服务 502」：先确认黑窗口在运行、WorkBuddy 已登录；仍不行看同目录 <code>zx_grade_server.log</code>。</li>
+    <li>错因分析由模型根据错答样本归纳，标注的「约 N 人」是估计、同一条错因可能重叠，用来辅助讲评，不要当精确统计。</li>
+    <li>报告页的数字、得分分布条和错因卡片首次打开时会有入场动画；这些动画都在浏览器本地完成，不额外消耗积分。</li>
+  </ul>
+
+  <h2>六、常见问题</h2>
+  <div class="q">阅卷页右下角没有面板？</div>
+  <p class="a">确认黑窗口在运行；到 <code>edge://extensions</code> 点本扩展的「重新加载」，再刷新阅卷页。</p>
+  <div class="q">面板显示「未设置题目」？</div>
+  <p class="a">打开 <code>http://127.0.0.1:17891/config</code>，填好题目、答案和细则保存，再回阅卷页刷新。</p>
+  <div class="q">上传文件识别失败？</div>
+  <p class="a">确认表单上方「题号」已填；整本试卷先只留含目标题的那几页再传；Word 找不到题时把题号写成纯数字重试。</p>
+  <div class="q">想自己一份份确认，不想自动提交？</div>
+  <p class="a">只用「测试」按钮，每次只算建议分，自己在阅卷页填写并提交。</p>
+
+  <h2>七、包内文件</h2>
+  <table>
+    <tr><th>文件 / 文件夹</th><th>作用</th></tr>
+    <tr><td><code>start-server.bat</code></td><td>启动本地服务（黑窗口保持开着）</td></tr>
+    <tr><td><code>stop-server.bat</code></td><td>停止本地服务</td></tr>
+    <tr><td><code>zhixue-extension\</code></td><td>Edge 扩展（加载解压缩的扩展时选它）</td></tr>
+    <tr><td><code>zx_grade_server.mjs</code> / <code>zx_wb.mjs</code></td><td>本地服务与 WorkBuddy 本机通道</td></tr>
+    <tr><td><code>node\</code> / <code>vendor\</code></td><td>自带 Node 运行时 / PDF 解析库</td></tr>
+    <tr><td><code>zx_question.json</code> / <code>zx_prompt.txt</code></td><td>当前题目与发给模型的提示（保存设置时自动生成）</td></tr>
+    <tr><td><code>zx_records.jsonl</code> / <code>zx_records\</code></td><td>判分记录与答题卡原图（判分后自动生成，可删）</td></tr>
+    <tr><td><code>zx_reports\</code></td><td>本卷分析与数据页缓存（自动生成，可删；删后会按记录重新计算）</td></tr>
+  </table>
+
+  <div class="footer">智学网 AI 阅卷助手 · WorkBuddy 积分版 v1.7.1 · 2026-12</div>
+</div>
+</body>
+</html>

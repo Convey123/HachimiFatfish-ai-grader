@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "智学网 AI 阅卷助手",
+  "version": "1.7.1",
+  "description": "在智学网阅卷页自动注入 AI 阅卷面板",
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhixue.com/webmarking/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": ["http://127.0.0.1:17891/*"]
+}
